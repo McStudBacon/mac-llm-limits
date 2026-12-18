@@ -1,0 +1,12 @@
+{"id": "corr_01_factual", "category": "factual_qa", "prompt": "Name the capital of Australia, its largest city by population, and the year the capital was founded. Be concise."}
+{"id": "corr_02_arith", "category": "arithmetic", "prompt": "Compute (37 * 24) - (19 * 13) + 144. Show the steps briefly and give the final integer."}
+{"id": "corr_03_python", "category": "code_generation", "prompt": "Write a Python function `is_balanced(s: str) -> bool` that checks whether parentheses, brackets, and braces in `s` are balanced."}
+{"id": "corr_04_logic", "category": "logic_puzzle", "prompt": "Three boxes are labeled 'Apples', 'Oranges', and 'Mixed'. Every label is incorrect. You pick one fruit from one box to identify all three. Which box do you pick from and why?"}
+{"id": "corr_05_json", "category": "structured_output", "prompt": "Return only valid JSON with keys \"language\", \"typing\", and \"creator\" for the programming language Rust."}
+{"id": "corr_06_physics", "category": "science", "prompt": "A car accelerates uniformly from rest at 3 m/s^2 for 6 seconds. What is its final velocity and total distance traveled?"}
+{"id": "corr_07_summary", "category": "technical_summary", "prompt": "Summarize the difference between TCP and UDP in three short bullet points focusing on reliability, ordering, and overhead."}
+{"id": "corr_08_debug", "category": "code_debugging", "prompt": "What bug exists in this Python function?\n```python\ndef append_item(x, lst=[]):\n    lst.append(x)\n    return lst\n```"}
+{"id": "corr_09_sql", "category": "sql", "prompt": "Write a SQL query to find the top 3 departments by average salary from an `employees(id, dept, salary)` table, including only departments with at least 5 employees."}
+{"id": "corr_10_prob", "category": "probability", "prompt": "You roll two fair six-sided dice. What is the exact probability (as a reduced fraction) that the sum is at least 9?"}
+{"id": "corr_11_translate", "category": "translation", "prompt": "Translate into French and Spanish: 'The quick train arrived five minutes before sunset.'"}
+{"id": "corr_12_complexity", "category": "cs_theory", "prompt": "Give the average and worst-case time complexity, and auxiliary space complexity, of mergesort and heapsort."}
