@@ -1,1 +1,7 @@
 date	track	experiment	git_commit	metric	value	notes
+2026-12-18	speed_decode	baseline	517ed26	decode_tps	64.88	Qwen3-4B-Instruct-2507-4bit; median 256-tok decode (run1=64.88, run2=65.88)
+2026-12-18	speed_prefill	baseline	517ed26	prefill_tps_2048	458.3	Qwen3-4B-Instruct-2507-4bit; median 2048-tok prefill (run1=458.3, run2=469.6; 512-tok=478.2/474.4)
+2026-12-18	memory	baseline	517ed26	peak_memory_gb	3.297	Qwen3-4B-Instruct-2507-4bit; max peak GPU memory across suite (decode=2.522)
+2026-12-18	quality_math	baseline	517ed26	math_acc	0.6667	60 problems (30 GSM8K + 30 MATH-500); gsm8k=0.8667 (26/30), math500=0.4667 (14/30)
+2026-12-18	quality_knowledge	baseline	517ed26	knowledge_acc	0.4500	200 MMLU-Pro 10-choice logprob MCQ (90/200, 12 categories)
+2026-12-18	quality_ppl	baseline	517ed26	wikitext2_ppl	13.4197	WikiText-2 test, 64x512=32768 tokens (avg_nll=2.5967)
