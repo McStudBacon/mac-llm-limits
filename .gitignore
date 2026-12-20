@@ -4,3 +4,4 @@ models/
 data/
 *.safetensors
 *.gguf
+.DS_Store
