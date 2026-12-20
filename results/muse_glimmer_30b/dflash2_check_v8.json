@@ -1,0 +1,68 @@
+{
+  "repo_id": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "fuse": true,
+  "trim_lm_head": true,
+  "dflash2": true,
+  "verify_len": 8,
+  "fast_seq": true,
+  "use_selector": true,
+  "use_raw_lm_head": true,
+  "reasoning_effort": "low",
+  "mode": "check",
+  "check": {
+    "exact": 4,
+    "total": 4,
+    "token_agreement": 1.0,
+    "decode_tps_mean": 11.693932126933476,
+    "peak_memory_gb": 18.021971572,
+    "details": [
+      {
+        "name": "factual",
+        "exact": true,
+        "prefix": 64,
+        "agree": 64,
+        "len": 64,
+        "decode_tps": 8.872511099688433,
+        "mean_accept_len": 4.2,
+        "draft_ms_mean": 106.7131219994432,
+        "verify_ms_mean": 361.5070499993938
+      },
+      {
+        "name": "python",
+        "exact": true,
+        "prefix": 64,
+        "agree": 64,
+        "len": 64,
+        "decode_tps": 9.45222085932243,
+        "mean_accept_len": 3.7058823529411766,
+        "draft_ms_mean": 70.63636017846875,
+        "verify_ms_mean": 318.6003211175215
+      },
+      {
+        "name": "math",
+        "exact": true,
+        "prefix": 64,
+        "agree": 64,
+        "len": 64,
+        "decode_tps": 16.815005711103307,
+        "mean_accept_len": 6.3,
+        "draft_ms_mean": 66.9573876017239,
+        "verify_ms_mean": 303.58132909896085
+      },
+      {
+        "name": "logic",
+        "exact": true,
+        "prefix": 64,
+        "agree": 64,
+        "len": 64,
+        "decode_tps": 11.635990837619728,
+        "mean_accept_len": 4.5,
+        "draft_ms_mean": 65.51353264512727,
+        "verify_ms_mean": 318.0894464291799
+      }
+    ],
+    "mean_accept_len": 4.676470588235294,
+    "draft_ms_mean": 77.45510060619078,
+    "verify_ms_mean": 325.444536661264
+  }
+}

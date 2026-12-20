@@ -1,0 +1,21 @@
+{
+  "repo_id": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+  "fuse": true,
+  "trim_lm_head": true,
+  "dflash2": true,
+  "verify_len": 4,
+  "short_draft_block": true,
+  "fast_seq": true,
+  "use_selector": true,
+  "use_raw_lm_head": true,
+  "reasoning_effort": "low",
+  "mode": "quality",
+  "quality": {
+    "math_acc": 1.0,
+    "gsm8k_correct": 10,
+    "math500_correct": 10,
+    "avg_gen_tokens": 176.55,
+    "math_sec": 257.3992032499955,
+    "mean_accept_len": 3.4705454711239434
+  }
+}

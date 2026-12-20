@@ -2,7 +2,7 @@
 
 **Status:** Phase 1 **and** Phase 2 complete and verified.  
 **Headline result:** **1.000 (20/20)** math accuracy on a **30B dense model** running natively on an M2 Pro at **`17.29–21.23 tok/s`** on math reasoning (**`1.53×` faster end-to-end wall time**, `257.4 s` vs `393.4 s`), **`12.70 / 12.91 tok/s`** median on open-ended essay prompts (**`+21.9% / +23.9%`** vs baseline `10.42 tok/s`), and **`18.06 GB` peak decode RAM** (`18.86 GB` max at `2048` ctx).  
-**Isolation:** Leaves the locked `Qwen3-4B` `harness/` and `results/results.tsv` completely untouched. All caches and outputs live under `models/muse_glimmer_cache/` and `experiments/muse_glimmer_30b/`.
+**Isolation:** Leaves the locked `Qwen3-4B` `harness/` and `results/results.tsv` completely untouched. All raw JSON outputs and `smoke_ref.json` are tracked in `results/muse_glimmer_30b/` (local scratch copies also live in `models/muse_glimmer_cache/`).
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## 2. Phase 1 Smoke Test & Correctness Gates
 
-Saved reference: `models/muse_glimmer_cache/smoke_ref.json` (4 prompts × 64 tokens, greedy, `reasoning_effort="low"`):
+Saved reference: `results/muse_glimmer_30b/smoke_ref.json` (4 prompts × 64 tokens, greedy, `reasoning_effort="low"`):
 - **Baseline smoke (`task-439`):** loaded in `6.4 s`, `10.27–10.32 tok/s`, `16.24–16.30 GB` peak RAM.
   - `factual` → Canberra, Sydney, 1913 (correct)
   - `python` → valid `is_balanced(s: str) -> bool` using stack + `pairs` dict (correct)
@@ -110,7 +110,9 @@ All speed runs use `bench.py --mode speed --repeats 2 --prefill-repeats 2` (3 de
 
 ## 6. End-to-End Quality & Real Workload Speed (`bench.py --mode quality`)
 
-20-problem math subset (10 GSM8K + 10 MATH-500, `reasoning_effort="low"`, `max_tokens=1024`) + quick WikiText-2 PPL (`16×512 = 8,192` tokens):
+> **Scope caveat:** This quick math check covers the **first 10 GSM8K + first 10 MATH-500 problems (difficulty Levels 1–2 only)** — it is NOT directly comparable to Qwen3-4B's full 60-problem (Levels 1–5) score. Speed runs in Section 5 are standalone runs (interleaved same-clock A/B timing and full 60-problem L1–L5 eval are pending).
+
+20-problem math subset (first 10 GSM8K + first 10 MATH-500, Levels 1–2, `reasoning_effort="low"`, `max_tokens=1024`) + quick WikiText-2 PPL (`16×512 = 8,192` tokens):
 
 | Model / Config | Math Acc | GSM8K | MATH-500 | Avg Toks | `mean_accept` | Decode Range | Wall Time | Speedup vs P1 | WT2 PPL (`16×512`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -128,7 +130,7 @@ All speed runs use `bench.py --mode speed --repeats 2 --prefill-repeats 2` (3 de
 # 1. Check correctness + smoke acceptance (4/4 EXACT, ~17.7 tok/s mean, ~20.8 tok/s math)
 ./harness/run.sh experiments/muse_glimmer_30b/bench.py \
   --mode check --fuse --trim-lm-head --dflash2 --verify-len 4 \
-  --check-ref models/muse_glimmer_cache/smoke_ref.json
+  --check-ref results/muse_glimmer_30b/smoke_ref.json
 
 # 2. Speed benchmark (12.70 / 12.91 tok/s median on open-ended essays)
 ./harness/run.sh experiments/muse_glimmer_30b/bench.py \
@@ -140,4 +142,4 @@ All speed runs use `bench.py --mode speed --repeats 2 --prefill-repeats 2` (3 de
   --mode quality --skip-ppl --fuse --trim-lm-head --dflash2 --verify-len 4
 ```
 
-Raw JSONs live in `models/muse_glimmer_cache/`: `base_speed.json`, `base_quality.json`, `fuse_speed.json`, `fuse_trim_speed.json`, `winner_speed_run2.json`, `dflash2_check_v8.json`, `dflash2_speed.json`, `dflash2_speed_run2.json`, `dflash2_quality.json`.
+Raw JSONs live in `results/muse_glimmer_30b/`: `smoke_ref.json`, `base_speed.json`, `base_quality.json`, `fuse_check.json`, `fuse_speed.json`, `fuse_trim_check.json`, `fuse_trim_speed.json`, `winner_speed_run2.json`, `dflash2_check_v8.json`, `dflash2_speed.json`, `dflash2_speed_run2.json`, `dflash2_quality.json`.

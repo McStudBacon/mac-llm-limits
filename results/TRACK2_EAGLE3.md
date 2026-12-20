@@ -4,7 +4,7 @@
 - **Target model:** `mlx-community/Qwen3-4B-Instruct-2507-4bit` (36-layer dense, 4-bit affine `group_size=64`)
 - **Draft model:** `Zjcxy-SmartAI/Eagle3-Qwen3-4B-Instruct-2507-zh` (Apache 2.0, 1-layer `LlamaForCausalLMEagle3`, 32k compressed draft vocab, quantized to **4-bit `gs=64`** at load time -> `0.97 ms/step` vs `2.52 ms` BF16)
 - **Hardware:** Apple M2 Pro (12 CPU cores, 32 GB unified memory, ~200 GB/s memory bandwidth)
-- **Verdict:** **KEPT** — new `speed_decode` record: **`75.24 tok/s`** (Run 1) / **`76.25 tok/s`** (Run 2), **`+12.91%`** interleaved same-clock vs stock `BaselineRunner`, **`1.335×` (`272.8 s` vs `364.2 s`)** end-to-end speedup on `math_reasoning` with exact **`0.6667 (40/60)`** accuracy.
+- **Verdict:** **KEPT** — headline **`+12.91% ± 0.11%`** interleaved same-clock vs stock `BaselineRunner` (`67.11 → 75.78 tok/s`, 3 rounds), standalone `speed_decode`: **`75.24 tok/s`** (Run 1) / **`76.25 tok/s`** (Run 2) (vs locked `64.88 / 65.88`; prefill-2048 trades off `458.3 → 403.2 tok/s`), and **`1.335×` (`272.8 s` vs `364.2 s`)** end-to-end speedup on `math_reasoning` at **`0.6667 (40/60)`** (GSM8K `26→27`, MATH-500 `14→13` swap).
 
 ## Literature Check (Rule 7)
 
@@ -73,7 +73,7 @@ Per-prompt medians (Run 2): `speed_systems_essay=69.80`, `speed_history_analysis
 
 ### Correctness Gate (`harness/check_correctness.py`) & BF16 Tie Analysis
 
-- **Winner (`half` kernel):** `10/12` greedy exact, `token_agreement=0.9892`, `top1_match=4/4`, `top5_overlap=1.000`, `logit_max_abs_err=0.0`, `logit_kl_div=0.0`.
+- **Winner (`half` kernel):** `10/12` greedy exact, `token_agreement=0.9892`, `top1_match=4/4`, `top5_overlap=1.000`, `logit_max_abs_err=0.0`, `logit_kl_div=0.0`. *(Note: `harness/check_correctness.py` measures logits on prompt prefill, which runs the stock `T=1` path; a generated-token `t > 0` logit tolerance audit for the `T>1` `half` kernel is pending.)*
 - **Float kernel:** `10/12` greedy exact, `token_agreement=0.9169`.
 - **Stock MLX `T>1` (`use_kernel=false`):** `9/12` greedy exact, `token_agreement=0.9831`.
 - Inspecting top-2 logit margins confirmed the two diffs are `bfloat16` `T=1` vs `T>1` non-associativity ties:

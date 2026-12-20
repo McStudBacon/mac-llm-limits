@@ -1,0 +1,12 @@
+# Core runtime (verified on Apple M2 Pro, macOS, Python 3.14.7)
+mlx==0.32.2
+mlx-lm==0.31.3
+mlx-metal==0.32.2
+transformers==5.17.0
+huggingface-hub==1.32.0
+numpy==2.5.3
+tqdm==4.70.1
+safetensors==0.8.0
+
+# Note: experiments/muse_glimmer_30b/serving_engine.py was also verified on
+# Python 3.12.14 with mlx==0.33.0, mlx-lm==0.32.2, and transformers==5.27.1.

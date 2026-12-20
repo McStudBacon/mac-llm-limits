@@ -118,10 +118,11 @@ def get_presets() -> List[Dict[str, Any]]:
             "runner_args": {
                 "mode": "adaptive",
                 "stage2_batch": 4,
-                "temp": 0.75,
+                "temp": 0.80,
                 "top_p": 0.95,
+                "conf_threshold": -0.15,
                 "vote": "deepconf",
-                "quorum": 3,
+                "quorum": 2,
                 "use_metal_b4": True,
                 "seed": 42,
             },
